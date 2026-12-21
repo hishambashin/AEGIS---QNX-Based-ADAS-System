@@ -1,0 +1,18 @@
+# QNX SDP 8.0 & Hardware Requirements
+# Autonomous Vehicle Safety Supervisor (AEGIS)
+
+# RTOS & Tooling
+QNX SDP 8.0 (procnto microkernel)
+qcc / QNX Momentics IDE (aarch64-unknown-nto-qnx8.0.0)
+SSH / TCP remote CLI access
+
+# QNX Drivers & Services
+i2c-dwc-rpi5
+rpi_gpio
+screen (HDMI 1920x1080)
+Shared memory: /dev/shmem/aegis_dash (shm_open / mmap)
+Resource manager path: /dev/name/local/supervisor
+
+# Hardware Wiring Notes
+MPU-6050 IMU: I2C /dev/i2c1, address 0x68
+HC-SR04 Ultrasonic: GPIO 17 (Trig), GPIO 27 (Echo) with 1k ohm + 2k ohm voltage divider (5V -> 3.3V)
